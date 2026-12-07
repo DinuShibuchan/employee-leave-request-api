@@ -77,22 +77,22 @@ Import `postman_collection.json` into Postman and run the collection against `ht
 
 ## Output Screenshots
 
-All Postman API test screenshots and Go unit test output screenshots are stored in the `output/` folder:
+All Postman API test screenshots and Go unit test output screenshots are stored in the `Output/` folder:
 
 ### Postman API Scenarios
 | # | Scenario | Status | Screenshot |
 | :--- | :--- | :--- | :--- |
-| 1 | `POST /leave-requests` – Submit valid leave request | `201 Created` | [01_post_submit_leave_request_valid.png](output/01_post_submit_leave_request_valid.png) |
-| 2 | `POST /leave-requests` – Missing required fields | `400 Bad Request` | [02_post_missing_required_fields.png](output/02_post_missing_required_fields.png) |
-| 3 | `POST /leave-requests` – Invalid leave type | `400 Bad Request` | [03_post_invalid_leave_type.png](output/03_post_invalid_leave_type.png) |
-| 4 | `POST /leave-requests` – Invalid date range (`end_date` before `start_date`) | `400 Bad Request` | [04_post_invalid_date_range.png](output/04_post_invalid_date_range.png) |
-| 5 | `POST /leave-requests` – Invalid date format | `400 Bad Request` | [05_post_invalid_date_format.png](output/05_post_invalid_date_format.png) |
-| 6 | `GET /leave-requests` – Retrieve all leave requests | `200 OK` | [06_get_all_leave_requests.png](output/06_get_all_leave_requests.png) |
-| 7 | `GET /leave-requests/:id` – Retrieve leave request by valid ID | `200 OK` | [07_get_leave_request_by_id_valid.png](output/07_get_leave_request_by_id_valid.png) |
-| 8 | `GET /leave-requests/:id` – Non-existent ID | `404 Not Found` | [08_get_leave_request_by_id_not_found.png](output/08_get_leave_request_by_id_not_found.png) |
-| 9 | `GET /leave-requests/status/:status` – Filter by `Pending` | `200 OK` | [09_get_leave_requests_by_status_pending.png](output/09_get_leave_requests_by_status_pending.png) |
-| 10 | `GET /leave-requests/status/:status` – Invalid status | `400 Bad Request` | [10_get_leave_requests_by_status_invalid.png](output/10_get_leave_requests_by_status_invalid.png) |
+| 1 | `POST /leave-requests` – Submit valid leave request | `201 Created` | [01_post_submit_leave_request_valid.png](Output/01_post_submit_leave_request_valid.png) |
+| 2 | `POST /leave-requests` – Missing required fields | `400 Bad Request` | [02_post_missing_required_fields.png](Output/02_post_missing_required_fields.png) |
+| 3 | `POST /leave-requests` – Invalid leave type | `400 Bad Request` | [03_post_invalid_leave_type.png](Output/03_post_invalid_leave_type.png) |
+| 4 | `POST /leave-requests` – Invalid date range (`end_date` before `start_date`) | `400 Bad Request` | [04_post_invalid_date_range.png](Output/04_post_invalid_date_range.png) |
+| 5 | `POST /leave-requests` – Invalid date format | `400 Bad Request` | [05_post_invalid_date_format.png](Output/05_post_invalid_date_format.png) |
+| 6 | `GET /leave-requests` – Retrieve all leave requests | `200 OK` | [06_get_all_leave_requests.png](Output/06_get_all_leave_requests.png) |
+| 7 | `GET /leave-requests/:id` – Retrieve leave request by valid ID | `200 OK` | [07_get_leave_request_by_id_valid.png](Output/07_get_leave_request_by_id_valid.png) |
+| 8 | `GET /leave-requests/:id` – Non-existent ID | `404 Not Found` | [08_get_leave_request_by_id_not_found.png](Output/08_get_leave_request_by_id_not_found.png) |
+| 9 | `GET /leave-requests/status/:status` – Filter by `Pending` | `200 OK` | [09_get_leave_requests_by_status_pending.png](Output/09_get_leave_requests_by_status_pending.png) |
+| 10 | `GET /leave-requests/status/:status` – Invalid status | `400 Bad Request` | [10_get_leave_requests_by_status_invalid.png](Output/10_get_leave_requests_by_status_invalid.png) |
 
 ### Automated Go Unit Tests
-- [go_test_results_1.png](output/go_test_results_1.png) — `TestCreateLeaveRequest_Success` and `TestCreateLeaveRequest_ValidationErrors`
-- [go_test_results_2.png](output/go_test_results_2.png) — `TestGetAllLeaveRequests`, `TestGetLeaveRequestByID`, and `TestGetLeaveRequestsByStatus`
+- [go_test_results_1.png](Output/go_test_results_1.png) — `TestCreateLeaveRequest_Success` and `TestCreateLeaveRequest_ValidationErrors`
+- [go_test_results_2.png](Output/go_test_results_2.png) — `TestGetAllLeaveRequests`, `TestGetLeaveRequestByID`, and `TestGetLeaveRequestsByStatus`
