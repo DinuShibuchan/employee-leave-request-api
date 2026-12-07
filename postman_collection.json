@@ -1,0 +1,367 @@
+{
+  "info": {
+    "name": "Employee Leave Request Management API",
+    "description": "Postman collection covering all API scenarios for the Week 5 Go + Gin Employee Leave Request Management API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "leaveRequestId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "startDate",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "endDate",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const formatDate = (date) => date.toISOString().split('T')[0];",
+          "const start = new Date();",
+          "start.setDate(start.getDate() + 1);",
+          "const end = new Date();",
+          "end.setDate(end.getDate() + 3);",
+          "pm.collectionVariables.set('startDate', formatDate(start));",
+          "pm.collectionVariables.set('endDate', formatDate(end));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Submit Leave Request (Valid)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "const jsonData = pm.response.json();",
+              "pm.test('Initial status is Pending and ID is generated', function () {",
+              "    pm.expect(jsonData.leave_request.id).to.be.a('string').and.not.empty;",
+              "    pm.expect(jsonData.leave_request.status).to.eql('Pending');",
+              "    pm.expect(jsonData.leave_request.total_days).to.eql(3);",
+              "});",
+              "pm.collectionVariables.set('leaveRequestId', jsonData.leave_request.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee_id\": \"EMP-101\",\n  \"employee_name\": \"Aarav Sharma\",\n  \"employee_email\": \"aarav.sharma@company.com\",\n  \"department\": \"Engineering\",\n  \"leave_type\": \"Annual\",\n  \"start_date\": \"{{startDate}}\",\n  \"end_date\": \"{{endDate}}\",\n  \"reason\": \"Family vacation out of town\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/leave-requests",
+          "host": ["{{baseUrl}}"],
+          "path": ["leave-requests"]
+        }
+      }
+    },
+    {
+      "name": "2. Submit Leave Request (Missing Required Fields)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Error details returned', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.error).to.eql('Validation failed');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee_id\": \"EMP-102\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/leave-requests",
+          "host": ["{{baseUrl}}"],
+          "path": ["leave-requests"]
+        }
+      }
+    },
+    {
+      "name": "3. Submit Leave Request (Invalid Leave Type)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee_id\": \"EMP-103\",\n  \"employee_name\": \"Priya Nair\",\n  \"employee_email\": \"priya.nair@company.com\",\n  \"department\": \"Product\",\n  \"leave_type\": \"Sabbatical\",\n  \"start_date\": \"{{startDate}}\",\n  \"end_date\": \"{{endDate}}\",\n  \"reason\": \"Extended personal study leave\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/leave-requests",
+          "host": ["{{baseUrl}}"],
+          "path": ["leave-requests"]
+        }
+      }
+    },
+    {
+      "name": "4. Submit Leave Request (Invalid Date Range - End Before Start)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee_id\": \"EMP-104\",\n  \"employee_name\": \"Rohan Verma\",\n  \"employee_email\": \"rohan.verma@company.com\",\n  \"department\": \"QA\",\n  \"leave_type\": \"Sick\",\n  \"start_date\": \"{{endDate}}\",\n  \"end_date\": \"{{startDate}}\",\n  \"reason\": \"Medical appointment and recovery\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/leave-requests",
+          "host": ["{{baseUrl}}"],
+          "path": ["leave-requests"]
+        }
+      }
+    },
+    {
+      "name": "5. Submit Leave Request (Invalid Date Format)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee_id\": \"EMP-105\",\n  \"employee_name\": \"Neha Gupta\",\n  \"employee_email\": \"neha.gupta@company.com\",\n  \"department\": \"Design\",\n  \"leave_type\": \"Casual\",\n  \"start_date\": \"10-12-2026\",\n  \"end_date\": \"12-12-2026\",\n  \"reason\": \"Personal errands at home\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/leave-requests",
+          "host": ["{{baseUrl}}"],
+          "path": ["leave-requests"]
+        }
+      }
+    },
+    {
+      "name": "6. Get All Leave Requests",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Returns leave_requests array', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.leave_requests).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/leave-requests",
+          "host": ["{{baseUrl}}"],
+          "path": ["leave-requests"]
+        }
+      }
+    },
+    {
+      "name": "7. Get Leave Request by ID (Valid)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Matches requested ID', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.leave_request.id).to.eql(pm.collectionVariables.get('leaveRequestId'));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/leave-requests/{{leaveRequestId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["leave-requests", "{{leaveRequestId}}"]
+        }
+      }
+    },
+    {
+      "name": "8. Get Leave Request by ID (Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/leave-requests/non-existent-id",
+          "host": ["{{baseUrl}}"],
+          "path": ["leave-requests", "non-existent-id"]
+        }
+      }
+    },
+    {
+      "name": "9. Get Leave Requests by Status (Pending)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Status is Pending', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.status).to.eql('Pending');",
+              "    pm.expect(jsonData.leave_requests).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/leave-requests/status/Pending",
+          "host": ["{{baseUrl}}"],
+          "path": ["leave-requests", "status", "Pending"]
+        }
+      }
+    },
+    {
+      "name": "10. Get Leave Requests by Status (Invalid Status)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/leave-requests/status/InvalidStatus",
+          "host": ["{{baseUrl}}"],
+          "path": ["leave-requests", "status", "InvalidStatus"]
+        }
+      }
+    }
+  ]
+}
